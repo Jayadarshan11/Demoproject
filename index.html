@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Jayadarshan</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ffb347;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff944d;
+      transform: scale(1.05);
+    }
+
+    /* Fullscreen Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #333;
+      width: 100%;
+      height: 100%;
+      padding: 40px 60px;
+      box-sizing: border-box;
+      border-radius: 0;
+      overflow-y: auto; /* Allow scrolling */
+      animation: fadeIn 0.5s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      color: #2a5298;
+      margin: 0;
+    }
+
+    .close {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ff4d4d;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close:hover {
+      color: #cc0000;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin: 20px 0;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15px;
+      height: 100%;
+      width: 4px;
+      background: #2a5298;
+    }
+
+    .step {
+      margin: 20px 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .step::before {
+      content: "✔";
+      position: absolute;
+      left: -8px;
+      background: #fff;
+      color: #2a5298;
+      border: 3px solid #2a5298;
+      border-radius: 50%;
+      padding: 5px;
+      font-size: 12px;
+    }
+
+    .step-title {
+      margin-left: 20px;
+      background: #f1f5ff;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .step-title:hover {
+      background: #d9e3ff;
+      transform: translateX(5px);
+    }
+
+    .step-details {
+      margin-left: 40px;
+      margin-top: 8px;
+      background: #eef2ff;
+      padding: 10px 15px;
+      border-left: 3px solid #2a5298;
+      border-radius: 6px;
+      display: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎉 Welcome, Jayadarshan!</h1>
+    <p>Your journey to becoming an Azure Data Engineer starts here 🚀</p>
+    <button onclick="openModal()">View Roadmap</button>
+  </header>
+
+  <!-- Fullscreen Modal -->
+  <div id="roadmapModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Azure Data Engineer Roadmap</h2>
+        <span class="close" onclick="closeModal()">&times;</span>
+      </div>
+
+      <div class="timeline">
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Learn SQL & Databases</div>
+          <div class="step-details">Start with SQL basics, relational databases, normalization, indexing, and stored procedures.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Master Azure Fundamentals (AZ-900)</div>
+          <div class="step-details">Understand Azure basics: subscriptions, resource groups, networking, and cloud concepts.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Storage: Azure Data Lake, Blob Storage</div>
+          <div class="step-details">Learn how to store structured & unstructured data, set up access controls, and manage data efficiently.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Data Processing: Data Factory, Databricks</div>
+          <div class="step-details">Master ETL/ELT pipelines, orchestration, and big data processing with Apache Spark in Databricks.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Real-time Data: Event Hub, Stream Analytics</div>
+          <div class="step-details">Work with streaming pipelines, event ingestion, and real-time analytics dashboards.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Data Warehousing: Synapse Analytics</div>
+          <div class="step-details">Design scalable data warehouses, run analytical queries, and optimize performance.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Security & Monitoring (Key Vault, Monitor)</div>
+          <div class="step-details">Secure data pipelines with encryption, secrets management, and monitor resources in real-time.</div>
+        </div>
+
+        <div class="step" onclick="toggleStep(this)">
+          <div class="step-title">Certification: DP-203 Azure Data Engineer</div>
+          <div class="step-details">Prepare for DP-203 by practicing hands-on labs, sample questions, and real-world case studies.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("roadmapModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("roadmapModal").style.display = "none";
+    }
+
+    function toggleStep(stepElement) {
+      const details = stepElement.querySelector(".step-details");
+      details.style.display = details.style.display === "block" ? "none" : "block";
+    }
+
+    // Auto open roadmap when page loads
+    window.onload = () => {
+      setTimeout(openModal, 1000);
+    }
+  </script>
+
+</body>
+</html>
